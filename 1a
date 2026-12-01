@@ -1,5 +1,13 @@
 #!/usr/bin/env ruby
 require_relative 'aoc'
 
-AOC.input(day=1).each_line {
-}
+ids = {}
+AOC.input(day=1).each_line do |id|
+  if ids[id.to_i].nil?
+    ids[id.to_i] = 1
+  else
+    ids[id.to_i] = ids[id.to_i] + 1
+  end
+end
+sorted_ids = ids.sort_by { |id,count| count }.reverse.to_h.keys
+puts sorted_ids[0] * sorted_ids[1] * sorted_ids[2]
