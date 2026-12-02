@@ -1,0 +1,19 @@
+#!/usr/bin/env ruby
+require_relative 'aoc'
+
+waypoints = "roygbv"
+current = 0
+sum = 0
+travel = 0
+
+AOC.input(day=2).strip.each_char do |c|
+  current = (current + 1) % waypoints.length
+  while waypoints[current] != c do
+    travel += 1
+    current = (current + 1) % waypoints.length
+  end
+  travel += 1
+  sum += travel
+  travel = 0
+end
+puts sum
