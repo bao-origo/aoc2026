@@ -1,0 +1,41 @@
+#!/usr/bin/env ruby
+require_relative 'aoc'
+
+$input = AOC.input(day=2).strip
+
+WAYPOINTS = "roygbv"
+$current = 0
+
+# Finds the distance to c from current.
+def distance(c)
+  travel = 0
+  current = ($current + 1) % WAYPOINTS.length
+  while WAYPOINTS[current] != c do
+    travel += 1
+    current = (current + 1) % WAYPOINTS.length
+  end
+  travel += 1
+  return travel
+end
+
+# Find the furthest distance of current.
+$directions = $input.chars
+def furthest
+  distances = []
+  $directions.each_with_index do |direction, index|
+    distances << {direction => {:length => distance(direction), :index => index}}
+  end
+  rearranged = distances.sort_by { |d| d.values.first[:length] }.reverse
+  furthest_distance = rearranged.first
+  distance = furthest_distance.values[0]
+  $directions.delete_at(distance[:index])
+  return distance[:length]
+end
+
+sum = 0
+while !$directions.empty? do
+  distance = furthest 
+  $current = $current + distance % WAYPOINTS.length
+  sum += distance
+end
+p sum
